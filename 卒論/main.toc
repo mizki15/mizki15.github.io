@@ -1,0 +1,11 @@
+\contentsline {section}{\numberline {1}研究動機・目的}{1}{}%
+\contentsline {section}{\numberline {2}研究I: 自然対数の底$e$の級数の導出}{1}{}%
+\contentsline {subsection}{\numberline {2.1}ガンマ関数の定義}{1}{}%
+\contentsline {subsection}{\numberline {2.2}自然対数の底$e$の級数表現}{2}{}%
+\contentsline {subsection}{\numberline {2.3}積分表示の導出}{2}{}%
+\contentsline {section}{\numberline {3}研究II: 円周率$\pi $の級数の導出}{6}{}%
+\contentsline {subsection}{\numberline {3.1}利用する積分公式}{6}{}%
+\contentsline {subsection}{\numberline {3.2}円周率$\pi $の級数表現}{6}{}%
+\contentsline {subsection}{\numberline {3.3}収束速度の比較}{7}{}%
+\contentsline {section}{\numberline {4}結果・展望}{8}{}%
+\contentsline {section}{\numberline {5}参考文献}{8}{}%

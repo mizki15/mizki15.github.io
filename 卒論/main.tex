@@ -1,0 +1,337 @@
+\documentclass[a4paper,12pt,dvipdfmx]{jsarticle}
+\usepackage{fancyhdr}
+\usepackage{lipsum} % ダミーテキストを生成するためのパッケージ
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsfonts}
+\usepackage{latexsym}
+\usepackage{comment}
+\usepackage{titlesec}
+\usepackage{umoline}
+\usepackage{mathcomp}
+\usepackage{pifont}
+\usepackage{ascmac}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable, skins, theorems}
+\usepackage{empheq}
+
+
+
+\begin{document}
+\begin{titlepage}
+  \centering
+  \vspace*{3cm}  % ← ここで自由に調整
+  {\Huge  部分積分を応用した,定数の積分表示による級数の導出\par}
+
+  \vfill
+
+  {\Large 中島 瑞貴\par}
+  \vspace{5mm}
+  {\Large \today\par}
+
+
+% --- 目次タイトル ---
+
+    \vspace{5mm}
+
+    % ---- 表紙専用の目次（ページ番号を消す） ----
+    \setcounter{tocdepth}{2}  % 必要に応じて調整
+    \thispagestyle{empty}     % ページ番号消す
+    \tableofcontents
+    \vfill
+
+
+
+
+\end{titlepage}
+
+\section{研究動機・目的}
+一般に,階乗は$n! = n \cdot (n-1) \cdot (n-2) \cdots 2 \cdot 1$によって定義されるが,ガンマ関数$\Gamma(n)$を用いることで,実数に対しても階乗の概念を拡張することができる.例えば,$\Gamma(\frac{1}{2} ) = \sqrt{\pi}$などである.本論文では,このような積分を用いた定数の表現を応用し,有名な定数を与える定数を導出することを目的とする. 今回級数を導出する定数は,自然対数の底$e = 2.7182\ldots$ ,及び円周率$\pi = 3.1415\ldots$である.
+
+
+
+\section{研究I: 自然対数の底$e$の級数の導出}
+\subsection{ガンマ関数の定義}
+ガンマ関数が階乗を表す仕組みについて説明する.
+
+ガンマ関数は以下のように定義される.(今回は実数のみを考える.)
+
+
+\begin{equation*}
+    \Gamma(z) = \int_{0}^{\infty} t^{z-1} e^{-t} dt
+\end{equation*}
+
+このとき$z \in \mathbb{R}_{>0}$において
+\begin{align*}
+             & \Gamma(1) = \int_{0}^{\infty} e^{-t} dt = 1                                                                                                       & \\
+             & \Gamma(n+1) = \int_{0}^{\infty} t^{n} e^{-t} dt = \left[ -t^{n} e^{-t} \right]_{0}^{\infty} + n \int_{0}^{\infty} t^{n-1} e^{-t} dt = n \Gamma(n) 
+\end{align*}
+
+したがってガンマ関数は次のような性質を持つ.
+
+
+    $z \in \mathbb{R}_{>0} $ において
+    \begin{equation*}
+        \left\{
+        \begin{aligned}
+             & \Gamma(1) = 1             \\
+             & \Gamma(n+1) = n \Gamma(n)
+        \end{aligned}
+        \right.
+    \end{equation*}
+
+すなわち
+\begin{equation*}
+    \Gamma(n+1) = n \Gamma(n) = n (n-1) \Gamma(n-1) = \cdots = n \cdot (n-1) \cdots 2 \cdot \Gamma(1) = n!
+\end{equation*}
+
+\begin{equation*}
+    \therefore \Gamma(n+1) = n!
+\end{equation*}
+
+
+
+を得る.これは,ガンマ関数が階乗を一般化したものであることを示しており,ここから$ 0! = \Gamma(1) = 1 $などを導くことも可能である.
+
+\newpage
+ガンマ関数は,
+
+\begin{equation*}
+    \left\{
+    \begin{aligned}
+         & \frac{d}{dt} (t^n) = n t^{n-1}  \\
+         & \frac{d}{dt} (-e^{-t}) = e^{-t}
+    \end{aligned}
+    \right.
+\end{equation*}
+
+という2つの関数が持つ微積分の性質をうまく応用することで,部分積分の二項目の係数を$+n$とし,$\Gamma(n+1) = n \Gamma(n)$という階乗の漸化式を一般化している.
+本研究Iでは,ガンマ関数のように関数の性質を応用し,自然対数の底$e$の級数表現を導出する.\\
+$\longrightarrow (\bigstar) $
+
+
+\subsection{自然対数の底$e$の級数表現}
+今回導出する級数表現は以下のものである.
+\begin{equation*}
+    e = \sum_{n=0}^{\infty} \frac{1}{n!} = \frac{1}{0!} + \frac{1}{1!} + \frac{1}{2!} + \frac{1}{3!} + \cdots
+\end{equation*}
+このように$e$は階乗の逆数の無限和で表される.
+
+\subsection{積分表示の導出}
+
+ここで,次の性質を満たすような関数 $\Psi (n)$ を考える.
+
+    $n \in \mathbb{N} $ において,
+    \begin{equation*}
+        \begin{aligned}
+             & \Psi(n+1) = n \Psi(n) - 1                \qquad  \cdots (1)                                                 \\
+             & \Leftrightarrow \Psi(n) = \frac{1}{n} \{ 1 + \Psi(n+1) \} \qquad  \cdots (1)'
+        \end{aligned}
+    \end{equation*}
+を満たす.
+
+この関数は次のように展開していくことができる.
+\begin{align*}
+    \Psi(n) & = \frac{1}{n} + \frac{1}{n} \Psi(n+1)                                                      \\
+            & = \frac{1}{n} + \frac{1}{n} \left\{ \frac{1}{n+1} + \frac{1}{n+1} \Psi(n+2) \right\}       \\
+            & = \frac{1}{n} + \frac{1}{n(n+1)} + \frac{1}{n(n+1)} \Psi(n+2)                              \\
+            & = \frac{1}{n} + \frac{1}{n(n+1)} + \frac{1}{n(n+1)(n+2)} + \frac{1}{n(n+1)(n+2)} \Psi(n+3) \\
+            & = \cdots
+\end{align*}
+
+すなわち
+\begin{equation*}
+    \Psi(n) = \Psi(n+k)\prod_{l=0}^{k-1}\frac{1}{n+l}+ \sum_{l=1}^{k} \left(\prod_{m=0}^{l-1} \frac{1}{n+m} \right) =: \Psi_k(n) \qquad  \cdots (2)
+\end{equation*}
+と表せる.
+
+ここで(1)より,$n\geq 2,k \geq 0$において
+\begin{equation*}
+    \Psi(n+k) \leq (n+k-1) \cdot \Psi(n+k-1) 
+\end{equation*}
+\begin{equation*}
+    \therefore |\Psi(n+k)| \leq (n+k-1) \cdot |\Psi(n+k-1)|
+\end{equation*}
+\begin{equation*}
+    \therefore |\Psi(n+k)| \leq \prod_{l=0}^{k-1} (n+l) \cdot  |\Psi(n)| \qquad  \cdots (3)
+\end{equation*}
+また
+\begin{equation*}
+     \lim_{n \to \infty} |\Psi(n)|  = 0  \qquad  \cdots (4)
+\end{equation*}
+以上より,$(2)$について,$(3)(4)$を用いて極限を考えると,
+\begin{align*}
+    \lim_{k \to \infty} \Psi_k(n) & = \lim_{k \to \infty} \left\{ \Psi(n+k)\prod_{l=0}^{k-1}\frac{1}{n+l}+ \sum_{l=1}^{k} \left(\prod_{m=0}^{l-1} \frac{1}{n+m} \right) \right\} \\
+                                 & = \lim_{k \to \infty} \Psi(n+k)\prod_{l=0}^{k-1}\frac{1}{n+l} + \lim_{k \to \infty} \sum_{l=1}^{k} \left(\prod_{m=0}^{l-1} \frac{1}{n+m} \right)        \\
+                                 & = 0 + \sum_{l=1}^{\infty} \left(\prod_{m=0}^{l-1} \frac{1}{n+m} \right)                                                        \\
+                                 & = \sum_{l=1}^{\infty} \frac{(n-1)!}{(n+l-1)!}     
+\end{align*}
+したがって,$n=1$とすれば,
+\begin{equation*}
+    \lim_{k \to \infty} \Psi_k(1) = \sum_{l=1}^{\infty} \frac{1}{l!}
+\end{equation*}
+すなわち
+\begin{equation*}
+    \Psi(1) = \sum_{n=1}^{\infty} \frac{1}{n!} \qquad \cdots (*)
+\end{equation*}
+を得る.
+
+\newpage
+次に,$\Psi(n)$ を導出する.
+
+この関数をガンマ関数と同じように積分を用いて表現することを考える.
+\begin{equation*}
+    \Psi(n) = \int_{\alpha }^{\beta } \psi(t,n) dt
+\end{equation*}
+とおくと,$(1)'$より,
+\begin{equation*}
+    \int_{\alpha }^{\beta } \psi(t,n) dt  = \frac{1}{n} \left\{ 1 + \int_{\alpha }^{\beta } \psi(t,n+1) dt \right\}                               
+\end{equation*}
+\begin{equation*}
+    \therefore \int_{\alpha }^{\beta } \psi(t,n) dt   = \frac{1}{n} + \frac{1}{n} \int_{\alpha }^{\beta } \psi(t,n+1) dt  \qquad  \cdots (5)                        
+\end{equation*}
+
+2ページ目の$(\bigstar)$を参考にすると,$(5)$では右辺の2項目の積分の係数を$+\frac{1}{n}$にしたいので,
+次のような性質を持つ関数$f:R^2\rightarrow R $と$g:R\rightarrow R $を考える必要がある.
+
+\begin{equation*}
+    \left\{
+    \begin{aligned}
+         & \psi(t,n) = f(t,n)g(t)                                                                                  \\
+         & \frac{\partial}{\partial t}f(t,n) = \frac{1}{n} f(t, n+1) または \int_{0}^{t}f(x,n) dx = \frac{1}{n} f(t, n+1) \\
+         & \frac{\partial}{\partial t} \{\pm g(t) \}= \mp g(t) 
+    \end{aligned}
+    \right.
+\end{equation*}
+
+このとき,関数$g$はガンマ関数のときと同じく$g(t,n)=e^{-t}$とすればよい.
+また,関数$f$は,
+\begin{equation*}
+    \int_{0}^{t}x^{n-1} dx = \frac{1}{n}t^n
+\end{equation*}
+を利用することにより,$f(t,n)=t^{n-1}$とすればよいといえる.
+
+これを(5)に代入すると
+\begin{equation*}
+    \psi(t,n) = k_0f(t,n)g(t,n) = k_0t^{n-1}e^{-t} \qquad (k_0は定数)
+\end{equation*}
+を得る.
+
+すなわち,被積分関数は定数$k_0$を除いてガンマ関数と全く同じである.
+ガンマ関数と逆の操作,つまり$t^{n-1}$を積分,$e^{-t}$を微分する形で部分積分を行うことで$(5)$ の右辺2項目を満たすような部分積分を行うことができる.
+
+次に,積分範囲$[\alpha, \beta]$と定数$k_0$の値を設定する.$(5)$の右辺1項目は$\frac{1}{n}$にする必要があるので,
+\begin{equation*}
+    \left[\frac{k_0t^ne^{-t}}{n}\right]_{\alpha }^{\beta } = \frac{1}{n} 
+\end{equation*}
+\begin{equation*}
+    \therefore \frac{k_0}{n} ( \beta^n e^{-\beta } -  \alpha^n e^{-\alpha } ) = \frac{1}{n}
+\end{equation*}
+\begin{equation*}
+    \therefore   \beta^n e^{-\beta } -  \alpha^n e^{-\alpha }  = \frac{1}{k_0} \qquad \cdots (6)
+\end{equation*}
+
+(6)の左辺が$n$に依存しないようにすることを考えると,$\alpha=0,\beta=1$が考えられる.
+このとき,(6)は
+\begin{equation*}
+    1^n e^{-1} - 0^n e^{0} = \frac{1}{k_0}
+\end{equation*}
+\begin{equation*}
+    \therefore k_0 = e \qquad \cdots
+\end{equation*}
+
+以上より,$\alpha=0,\beta=1,k_0=e$とすればよく,このとき$\psi(n)$は
+\begin{equation*}
+    \psi(t,n) = t^{n-1}e^{1-t}
+\end{equation*}
+ゆえに求めるべき関数$\Psi(n)$は
+\begin{equation*}
+    \therefore \Psi (n) = \int_{0}^{1} t^{n-1}e^{1-t} dt 
+\end{equation*}
+
+
+したがって,
+\begin{align*}
+    \Psi(1) & = \int_{0}^{1} t^{1-1}e^{1-t} dt  \\
+            & = \int_{0}^{1} e^{1-t} dt          \\
+            & = \left[ -e^{1-t} \right]_{0}^{1}  \\
+            & = e -1
+\end{align*}
+これと$(*)$より,
+\begin{equation*}
+    \sum_{n=0}^{\infty} \frac{1}{n!} = \frac{1}{0!} + \sum_{n=1}^{\infty} \frac{1}{n!} = \Psi(1) + 1 = e -1 + 1 = e
+\end{equation*}
+\begin{equation*}
+    \therefore e = \sum_{n=0}^{\infty} \frac{1}{n!}
+\end{equation*}
+
+以上の手順により,自然対数の底eの級数が導出された.
+
+\section{研究II: 円周率$\pi$の級数の導出}
+\subsection{利用する積分公式}
+円周率$\pi$の級数を導出するにあたり,以下の積分公式を利用する.
+\begin{equation*}
+    \frac{\pi}{4} = \int_{0}^{1} \frac{1}{1+x^2} dx  \qquad \cdots (7)
+\end{equation*}
+この積分の値を計算するためには,$x=\tan {\theta}$と置換する方法があるが,本研究IIでは,(7)の積分を部分積分することを考える.
+\subsection{円周率$\pi$の級数表現}
+(7)の右辺の積分を部分積分し続けると,
+\begin{align*}
+    \int_{0}^{1} \frac{1}{1+x^2} dx & = \int_{0}^{1} (x)' \cdot \frac{1}{1+x^2} dx      \\
+    & = \left[ \frac{x}{1+x^2} \right]_{0}^{1} + \int_{0}^{1} 2x^2 \cdot \frac{1}{(1+x^2)^2} dx \\       
+    & = \left[ \frac{x}{1+x^2} \right]_{0}^{1} + \int_{0}^{1} \left(\frac{2}{3}x^3\right)' \cdot \frac{1}{(1+x^2)^2} dx \\
+    & = \left[ \frac{x}{1+x^2} \right]_{0}^{1} + \frac{2}{3}\left[ \frac{x^3}{(1+x^2)^2} \right]_{0}^{1} + 2\cdot \frac{2}{3}\int_{0}^{1}  2x^4 \cdot \frac{1}{(1+x^2)^3} dx \\
+    & = \left[ \frac{x}{1+x^2} \right]_{0}^{1} + \frac{2}{3}\left[ \frac{x^3}{(1+x^2)^2} \right]_{0}^{1} + 2\cdot \frac{2}{3}\cdot\frac{2}{5}\left[ \frac{x^5}{(1+x^2)^3} \right]_{0}^{1} + \cdots\\
+    & = \frac{1}{2} + \frac{2}{3} \cdot \frac{1}{2^2} + 2 \cdot \frac{2}{3} \cdot \frac{2}{5} \cdot \frac{1}{2^3} + 2 \cdot 3\cdot \frac{2}{3} \cdot \frac{2}{5} \cdot \frac{2}{7} \cdot \frac{1}{2^4} + \cdots \\
+    & = \frac{1}{2}\left(\frac{1}{1}+\frac{1}{1\cdot3}+ \frac{1\cdot2}{1\cdot3\cdot5}+ \frac{1 \cdot2\cdot3}{1\cdot3\cdot5\cdot7}+\frac{1\cdot2\cdot3\cdot4}{1\cdot3\cdot5\cdot7\cdot9} + \cdots \right) \\
+    & = \frac{1}{2} \sum_{n=0}^{\infty} \frac{n!}{(2n+1)!!}
+\end{align*}
+
+積分は収束するので,無限和も収束し,
+\begin{equation*}
+     \frac{\pi}{4} = \frac{1}{2} \sum_{n=0}^{\infty} \frac{n!}{(2n+1)!!}
+\end{equation*}
+\begin{equation*}
+    \therefore \pi = 2 \sum_{n=0}^{\infty} \frac{n!}{(2n+1)!!}
+\end{equation*}
+を得る.これにより,円周率$\pi$の級数表現が導出された.
+なお,ここで用いた二重階乗は,次のように定義されている.
+\begin{equation*}
+    (2n+1)!! = (2n+1)(2n-1)(2n-3)\cdots 3 \cdot 1
+\end{equation*}
+\subsection{収束速度の比較}
+今回導出した円周率の級数表現と,よく知られているライプニッツの級数表現
+\begin{equation*}
+    \pi = 4 \sum_{n=0}^{\infty} \frac{(-1)^n}{2n+1}
+\end{equation*}
+の収束速度を比較する.
+次のグラフは,それぞれの級数の部分和を計算し,円周率との差の絶対値をプロットしたものである.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=12cm]{Figure_1.png}
+    \caption{円周率の級数の収束速度比較}
+    \label{fig:pi_convergence}
+\end{figure}
+図1より,今回導出した級数表現の方がライプニッツの級数表現よりも遥かに速く収束することが分かる.例えば,20項目までの和を計算した場合,ライプニッツの級数表現では約$4.76 \times 10^{-2}$の誤差があるのに対し,今回導出した級数表現では約$1.13 \times 10^{-4}$の誤差である.このように,積分表示によって得られた級数は,他の有名な級数と比較しても非常に効率的であることがわかった.
+\section{結果・展望}
+今回の手法を通し,ガンマ関数で使われているような関数の性質を応用することで自然対数の底$e$の級数を表現することができた.また,円周率$\pi$を表す有名な積分により,より高速に収束する級数を得ることができた.特に,前回の研究で行うことができなかった収束性の吟味を行うことができたことは大きな成果である.今後は,今回利用した定数以外の定数に対しても同様の手法を適用し,新たな級数表現を導出することを目指したい.
+\section{参考文献}
+\renewcommand{\refname}{}
+\renewcommand{\bibname}{}
+
+\vspace{-1cm}
+\begin{thebibliography}{99}
+\bibitem{book1}
+木内敬,『ビジュアルリーマン予想入門』,技術評論社,2020.
+
+\bibitem{web1}
+数学の景色,「ガンマ関数とは～定義と性質をわかりやすく～」, https://mathlandscape.com/gamma-func/,（最終アクセス日：2025/12/03）
+
+\bibitem{web2}
+Wikipedia,「円周率を含む数式」,https://ja.wikipedia.org/wiki/円周率を含む数式 ,（最終アクセス日：2025/12/03）
+
+\end{thebibliography}
+
+
+\end{document}
